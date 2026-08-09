@@ -6,7 +6,9 @@
     "website": "https://www.sweetandcoffee.com.ec",
     "image": "images/members/sweetcoffee.webp",
     "membership": 3,
-    "description": "Ecuadorian coffee shop serving single-origin coffee and artisan pastries."
+    "description": "Ecuadorian coffee shop serving single-origin coffee and artisan pastries.",
+    "tagline": "Coffee with Ecuadorian roots",
+    "email": "info@sweetandcoffee.com.ec"
   },
   {
     "name": "La Parrilla del Nato",
@@ -15,7 +17,9 @@
     "website": "https://www.parrilladelnato.com",
     "image": "images/members/parrilla.webp",
     "membership": 2,
-    "description": "Traditional Guayaquil steakhouse serving the city since 1982."
+    "description": "Traditional Guayaquil steakhouse serving the city since 1982.",
+    "tagline": "Grilled since 1982",
+    "email": "reservas@parrilladelnato.com"
   },
   {
     "name": "TechGuayas Solutions",
@@ -24,7 +28,9 @@
     "website": "https://www.techguayas.ec",
     "image": "images/members/techguayas.webp",
     "membership": 3,
-    "description": "Software development and digital transformation for local businesses."
+    "description": "Software development and digital transformation for local businesses.",
+    "tagline": "Software that moves business",
+    "email": "hello@techguayas.ec"
   },
   {
     "name": "La Bahia Central Stores",
@@ -33,7 +39,9 @@
     "website": "https://www.labahiacentral.ec",
     "image": "images/members/bahia.webp",
     "membership": 2,
-    "description": "Wholesale and retail trade in the heart of the commercial district."
+    "description": "Wholesale and retail trade in the heart of the commercial district.",
+    "tagline": "Wholesale in the heart of downtown",
+    "email": "ventas@labahiacentral.ec"
   },
   {
     "name": "El Constructor Hardware",
@@ -42,7 +50,9 @@
     "website": "https://www.elconstructor.ec",
     "image": "images/members/ferreteria.webp",
     "membership": 1,
-    "description": "Construction materials and professional tools supplier."
+    "description": "Construction materials and professional tools supplier.",
+    "tagline": "Tools for every jobsite",
+    "email": "info@elconstructor.ec"
   },
   {
     "name": "Alborada Norte Clinic",
@@ -51,7 +61,9 @@
     "website": "https://www.clinicaalborada.ec",
     "image": "images/members/clinica.webp",
     "membership": 2,
-    "description": "Comprehensive medical care with specialties and 24/7 emergency service."
+    "description": "Comprehensive medical care with specialties and 24/7 emergency service.",
+    "tagline": "Care around the clock",
+    "email": "citas@clinicaalborada.ec"
   },
   {
     "name": "San Francisco Bakery",
@@ -60,7 +72,9 @@
     "website": "https://www.pansanfrancisco.ec",
     "image": "images/members/panaderia.webp",
     "membership": 1,
-    "description": "Artisan bread baked daily and traditional Ecuadorian pastries."
+    "description": "Artisan bread baked daily and traditional Ecuadorian pastries.",
+    "tagline": "Fresh from the oven daily",
+    "email": "pedidos@pansanfrancisco.ec"
   },
   {
     "name": "Rio Guayas Shipyard",
@@ -69,6 +83,8 @@
     "website": "https://www.astilleroguayas.ec",
     "image": "images/members/astillero.webp",
     "membership": 3,
-    "description": "Naval construction and maintenance on the Guayas River."
+    "description": "Naval construction and maintenance on the Guayas River.",
+    "tagline": "Building on the river",
+    "email": "contacto@astilleroguayas.ec"
   }
 ]

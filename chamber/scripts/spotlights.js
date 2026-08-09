@@ -35,12 +35,16 @@ function displaySpotlights(members) {
     const card = document.createElement("section");
     card.classList.add("spotlight");
     card.innerHTML = `
-      <img src="${member.image}" alt="${member.name} logo" loading="lazy" width="100" height="100">
       <h3>${member.name}</h3>
-      <p>${member.address}</p>
-      <p>${member.phone}</p>
-      <a href="${member.website}" target="_blank" rel="noopener">Visit website</a><br>
-      <span class="membership">${membershipNames[member.membership]} Member</span>
+      <p class="tagline">${member.tagline}</p>
+      <div class="card-body">
+        <img src="${member.image}" alt="${member.name} logo" loading="lazy" width="90" height="90">
+        <div>
+          <p><span>PHONE:</span> ${member.phone}</p>
+          <p><span>URL:</span> <a href="${member.website}" target="_blank" rel="noopener">Visit website</a></p>
+          <p><span class="membership">${membershipNames[member.membership]}</span></p>
+        </div>
+      </div>
     `;
     container.appendChild(card);
   });

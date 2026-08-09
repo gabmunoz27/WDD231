@@ -1,35 +1,55 @@
 /* =========================================
    larger.css — Medium and large screens
-   The main layout changes between mobile
-   and wider views, as required.
+   Contains the required media query
    ========================================= */
 
-@media (min-width: 768px) {
-  /* Horizontal navigation, no hamburger */
+@media (min-width: 48rem) {
+  /* Navigation moves into the header row */
   #menu-btn {
     display: none;
   }
 
+  header {
+    justify-content: space-between;
+  }
+
   nav {
-    flex-basis: auto;
+    background-color: transparent;
+    order: 2;
   }
 
   nav ul {
     display: flex;
     flex-direction: row;
-    gap: 1.5rem;
+    gap: 0.25rem;
   }
 
   nav a {
-    padding: 0.25rem 0;
+    padding: 0.4rem 0.9rem;
     border-bottom: none;
+    border-left: none;
+    border-top: 4px solid transparent;
+    color: var(--text);
+  }
+
+  nav a:hover {
+    background-color: transparent;
+    border-left-color: transparent;
+    border-top-color: var(--accent);
+    color: var(--primary-light);
+  }
+
+  nav a.active {
+    background-color: transparent;
+    border-left-color: transparent;
+    border-top-color: var(--accent);
+    color: var(--primary-light);
   }
 
   main h1 {
-    font-size: 2rem;
+    font-size: 2.25rem;
   }
 
-  /* Taller hero and larger call to action */
   .hero img {
     height: 60vh;
   }
@@ -40,40 +60,65 @@
     padding: 12px 24px;
   }
 
-  /* Home and spotlights go from 1 column to 3 */
-  .home-grid,
+  /* Cards move into multi column grids */
+  #directory.grid,
   .spotlights,
-  #directory.grid {
+  .home-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  /* Form on the left, membership cards on the right */
   .join-layout {
     grid-template-columns: 3fr 2fr;
     align-items: start;
   }
 
-  #directory.list .member-card h3 {
-    flex-basis: auto;
-    min-width: 220px;
+  /* Footer splits into three columns */
+  footer {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 1.5rem 2rem;
   }
 
-  footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.5rem 2rem;
-    text-align: left;
+  .footer-dev {
+    text-align: right;
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 64rem) {
   .home-grid {
     grid-template-columns: 2fr 1fr 1fr;
   }
+}
 
-  #directory.grid {
-    grid-template-columns: repeat(4, 1fr);
+/* Medium screens, 641px to 1024px: two cards per row */
+@media (min-width: 40.0625rem) and (max-width: 64rem) {
+  .discover-gallery {
+    grid-template-areas:
+      "card1 card2"
+      "card3 card4"
+      "card5 card6"
+      "card7 card8";
+  }
+}
+
+/* Large screens, 1025px and up: a feature card anchors an asymmetric layout */
+@media (min-width: 64.0625rem) {
+  .discover-gallery {
+    grid-template-areas:
+      "card1 card1 card2 card3"
+      "card1 card1 card4 card5"
+      "card6 card7 card8 card8";
+  }
+}
+
+/* Image hover effect, excluded from the mobile view */
+@media (min-width: 40.0625rem) {
+  .discover-card img {
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+
+  .discover-card figure:hover img {
+    transform: scale(1.08);
+    filter: saturate(1.3);
   }
 }

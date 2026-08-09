@@ -24,23 +24,28 @@ async function getMembers() {
   }
 }
 
+function buildCard(member) {
+  const card = document.createElement("section");
+  card.classList.add("member-card");
+  card.innerHTML = `
+    <h3>${member.name}</h3>
+    <p class="tagline">${member.tagline}</p>
+    <div class="card-body">
+      <img src="${member.image}" alt="${member.name} logo" loading="lazy" width="90" height="90">
+      <div>
+        <p><span>EMAIL:</span> ${member.email}</p>
+        <p><span>PHONE:</span> ${member.phone}</p>
+        <p><span>URL:</span> <a href="${member.website}" target="_blank" rel="noopener">${member.website.replace("https://www.", "")}</a></p>
+        <p><span class="membership">${levelNames[member.membership]}</span></p>
+      </div>
+    </div>
+  `;
+  return card;
+}
+
 function displayMembers(members) {
   directory.innerHTML = "";
-
-  members.forEach((member) => {
-    const card = document.createElement("section");
-    card.classList.add("member-card");
-    card.innerHTML = `
-      <img src="${member.image}" alt="${member.name} logo" loading="lazy" width="90" height="90">
-      <h3>${member.name}</h3>
-      <p class="description">${member.description}</p>
-      <p>${member.address}</p>
-      <p>${member.phone}</p>
-      <a href="${member.website}" target="_blank" rel="noopener">Website</a>
-      <span class="membership">${levelNames[member.membership]}</span>
-    `;
-    directory.appendChild(card);
-  });
+  members.forEach((member) => directory.appendChild(buildCard(member)));
 }
 
 // Toggle between grid and list views

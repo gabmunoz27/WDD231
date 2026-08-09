@@ -1,20 +1,33 @@
 /* =========================================
    small.css — Base styles (mobile first)
-   Colors: navy #003366 | yellow #f1c40f
-   All colors use hex or var() only
+   Light and dark themes use the same
+   variable names, so rules stay single source
    ========================================= */
 
 :root {
   --primary: #003366;
   --primary-light: #00509e;
+  --link: #00509e;
   --accent: #f1c40f;
-  --accent-hover: #ffdc4a;
-  --bg: #f4f4f9;
-  --card-bg: #ffffff;
-  --text: #333333;
-  --border: #dddddd;
-  --shadow: #00000040;
+  --page: #f4f4f9;
+  --panel: #e4e7ea;
+  --card: #ffffff;
+  --text: #22303f;
+  --muted: #52606d;
+  --border: #cfd4da;
   --radius: 8px;
+}
+
+body.dark {
+  --primary: #0a1a2b;
+  --primary-light: #16304d;
+  --link: #7cc4ff;
+  --page: #121a24;
+  --panel: #1c2733;
+  --card: #22303f;
+  --text: #eef2f6;
+  --muted: #b6c2cf;
+  --border: #3a4757;
 }
 
 * {
@@ -23,47 +36,47 @@
 
 body {
   font-family: "Poppins", sans-serif;
-  background-color: var(--bg);
+  background-color: var(--page);
   color: var(--text);
   line-height: 1.6;
 }
 
-h1,
-h2,
-h3,
-legend {
-  color: var(--primary);
-}
-
-/* ============ HEADER & NAVIGATION ============ */
+/* ============ HEADER ============ */
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  padding: 0.75rem 1rem;
-  background-color: var(--primary);
-  color: var(--card-bg);
-}
-
-.logo {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+}
+
+.brand img {
+  width: 40px;
+  height: 40px;
+}
+
+.brand span {
   font-weight: 600;
 }
 
-.logo img {
-  width: 44px;
-}
-
-#menu-btn {
-  padding: 0.25rem 0.5rem;
-  border: none;
-  background: none;
-  color: var(--card-bg);
-  font-size: 1.6rem;
-  line-height: 1;
+#theme-btn,
+#menu-btn,
+.close-modal {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  font-size: 1.25rem;
 }
 
 #menu-btn::before {
@@ -74,8 +87,9 @@ header {
   content: "\2715";
 }
 
+/* ============ NAVIGATION ============ */
 nav {
-  flex-basis: 100%;
+  background-color: var(--primary);
 }
 
 nav ul {
@@ -91,19 +105,23 @@ nav ul.open {
 
 nav a {
   display: block;
-  padding: 0.6rem 0.25rem;
-  border-bottom: 1px solid var(--border);
-  color: var(--card-bg);
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--primary-light);
+  border-left: 5px solid transparent;
+  color: #ffffff;
   font-weight: 600;
   text-decoration: none;
 }
 
 nav a:hover {
-  color: var(--accent-hover);
+  background-color: var(--primary-light);
+  border-left-color: var(--accent);
 }
 
 /* Wayfinding: current page */
 nav a.active {
+  background-color: var(--primary-light);
+  border-left-color: var(--accent);
   color: var(--accent);
 }
 
@@ -115,10 +133,126 @@ main {
 }
 
 main h1 {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
+  margin: 0.5rem 0 1rem;
 }
 
-/* ============ HERO ============ */
+/* ============ VIEW TOGGLE ============ */
+.view-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.view-toggle button,
+.submit-btn {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.view-toggle button {
+  padding: 0.5rem 1.75rem;
+}
+
+.view-toggle button:hover,
+.view-toggle button[aria-pressed="true"] {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* ============ MEMBER CARDS ============ */
+#directory.grid,
+.spotlights,
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.member-card,
+.spotlight,
+.card,
+.discover-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.member-card h3,
+.spotlight h3,
+.card > h3,
+.discover-card h2 {
+  margin: 0;
+  padding: 0.75rem 1rem 0.25rem;
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+.tagline {
+  margin: 0 0 0.75rem;
+  padding: 0 1rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+}
+
+.card-body {
+  display: flex;
+  gap: 1rem;
+  padding: 0 1rem 1rem;
+}
+
+.card-body img {
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border: 1px solid var(--border);
+}
+
+.card-body p {
+  margin: 0 0 0.35rem;
+}
+
+.card-body span {
+  font-weight: 700;
+}
+
+.card-body a {
+  color: var(--link);
+}
+
+.membership {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #22303f;
+  font-weight: 600;
+}
+
+/* List view collapses the cards into single rows */
+#directory.list {
+  display: grid;
+  gap: 0.25rem;
+}
+
+#directory.list .card-body img,
+#directory.list .tagline {
+  display: none;
+}
+
+#directory.list .member-card h3 {
+  padding-bottom: 0.75rem;
+}
+
+/* ============ HOME PAGE ============ */
 .hero {
   position: relative;
   border-radius: var(--radius);
@@ -139,48 +273,9 @@ main h1 {
   padding: 10px 20px;
   border-radius: var(--radius);
   background: var(--accent);
-  color: var(--text);
+  color: #22303f;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 3px 8px var(--shadow);
-}
-
-.cta-btn:hover {
-  background: var(--accent-hover);
-}
-
-/* ============ SHARED CARD BASE ============ */
-.card,
-.spotlight,
-.member-card,
-.membership-card,
-.thankyou-card,
-.join-form fieldset {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background-color: var(--card-bg);
-}
-
-/* ============ HOME GRID ============ */
-.home-grid,
-.spotlights,
-.join-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-  margin: 1.5rem 0;
-}
-
-.card {
-  overflow: hidden;
-}
-
-.card h3 {
-  margin: 0;
-  padding: 0.6rem 1rem;
-  background-color: var(--primary);
-  color: var(--card-bg);
-  font-size: 1.05rem;
 }
 
 .card > div {
@@ -189,7 +284,6 @@ main h1 {
 
 .card ul {
   list-style: none;
-  margin: 0;
 }
 
 .card li {
@@ -197,139 +291,46 @@ main h1 {
   border-bottom: 1px solid var(--border);
 }
 
-.card li:last-child {
-  border-bottom: none;
-}
-
 .weather-temp {
   margin: 0;
-  color: var(--primary);
   font-size: 2rem;
   font-weight: 700;
 }
 
 .weather-desc {
-  margin: 0.25rem 0;
   text-transform: capitalize;
 }
 
-/* ============ SPOTLIGHTS & MEMBER CARDS ============ */
-.spotlight,
-.membership-card,
-#directory.grid .member-card {
-  padding: 1.25rem;
+.spotlight .card-body {
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 
-.spotlight img,
-#directory.grid .member-card img {
-  width: 100px;
-  height: 100px;
-  object-fit: contain;
-}
-
-.spotlight h3,
-.member-card h3,
-.membership-card h3 {
-  margin: 0.25rem 0;
-}
-
-.spotlight a,
-.member-card a,
-.membership-card a {
-  color: var(--primary);
-  font-weight: 600;
-}
-
-.membership {
-  display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.2rem 0.75rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--text);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-/* ============ DIRECTORY ============ */
-.view-toggle {
-  display: flex;
-  gap: 0.5rem;
-  margin: 1rem 0;
-}
-
-.view-toggle button,
-.submit-btn {
-  padding: 0.5rem 1.25rem;
-  border: none;
-  border-radius: 6px;
-  background: var(--primary);
-  color: var(--card-bg);
-  font-family: inherit;
-  font-weight: 600;
-}
-
-.view-toggle button:hover,
-.submit-btn:hover {
-  background: var(--primary-light);
-}
-
-.view-toggle button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--text);
-}
-
-#directory.grid {
+/* ============ JOIN FORM ============ */
+.join-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
-#directory.list {
-  display: flex;
-  flex-direction: column;
-}
-
-#directory.list .member-card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border: none;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
-}
-
-#directory.list .member-card img,
-#directory.list .member-card .description {
-  display: none;
-}
-
-#directory.list .member-card h3 {
-  flex-basis: 100%;
-}
-
-#directory.list .member-card p {
-  margin: 0;
-}
-
-/* ============ JOIN FORM ============ */
-.join-form fieldset {
+.join-form fieldset,
+.thankyou-card,
+.membership-card {
   padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
 }
 
 .join-form legend {
   padding: 0 0.5rem;
-  font-size: 1.1rem;
   font-weight: 700;
 }
 
 .join-form label {
   display: block;
   margin-bottom: 1rem;
-  color: var(--primary);
   font-weight: 600;
 }
 
@@ -341,8 +342,9 @@ main h1 {
   margin-top: 0.3rem;
   padding: 0.6rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--card-bg);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
   font-family: inherit;
   font-size: 1rem;
 }
@@ -350,14 +352,18 @@ main h1 {
 .join-form input:focus,
 .join-form select:focus,
 .join-form textarea:focus,
-nav a:focus,
-.cta-btn:focus {
+nav a:focus {
   outline: 3px solid var(--accent);
+}
+
+.submit-btn,
+.learn-more {
+  background: var(--primary);
+  color: #ffffff;
 }
 
 .submit-btn {
   padding: 0.8rem 1.5rem;
-  font-size: 1rem;
 }
 
 /* ============ MEMBERSHIP CARDS ============ */
@@ -370,11 +376,10 @@ nav a:focus,
 
 .membership-cards h2 {
   grid-column: 1 / -1;
-  margin: 0;
 }
 
 .membership-card {
-  /* Entry animation on page load */
+  text-align: center;
   opacity: 0;
   transform: translateY(20px);
   animation: card-enter 0.6s ease forwards;
@@ -391,59 +396,28 @@ nav a:focus,
   }
 }
 
-.membership-card p {
-  margin: 0 0 0.5rem;
-  font-weight: 600;
-}
-
-.np-card { border-top: 5px solid #5c6b6d; }
-.bronze-card { border-top: 5px solid #a05a1f; }
-.silver-card { border-top: 5px solid #6b7580; }
-.gold-card { border-top: 5px solid var(--accent); }
-
 /* ============ MODALS ============ */
 dialog {
   width: 90%;
   max-width: 420px;
   padding: 1.5rem;
-  border: none;
   border-radius: var(--radius);
-  box-shadow: 0 8px 30px var(--shadow);
+  background: var(--card);
+  color: var(--text);
 }
 
 dialog::backdrop {
   background: #00142899;
 }
 
-dialog h3 {
-  margin-top: 0;
-}
-
-dialog ul {
-  margin-bottom: 0;
-  padding-left: 1.25rem;
-}
-
 .close-modal {
   position: absolute;
   top: 0.6rem;
   right: 0.6rem;
-  width: 2rem;
-  height: 2rem;
-  border: none;
   border-radius: 50%;
-  background: var(--primary);
-  color: var(--card-bg);
-  font-size: 1rem;
-  line-height: 1;
 }
 
-/* ============ THANK YOU PAGE ============ */
-.thankyou-card {
-  padding: 1.5rem;
-  margin: 1.5rem 0;
-}
-
+/* ============ THANK YOU ============ */
 .summary {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -452,7 +426,6 @@ dialog ul {
 }
 
 .summary dt {
-  color: var(--primary);
   font-weight: 700;
 }
 
@@ -467,30 +440,91 @@ dialog ul {
 
 /* ============ FOOTER ============ */
 footer {
+  display: grid;
+  gap: 1.25rem;
   margin-top: 2rem;
-  padding: 1.25rem 1rem;
-  background-color: var(--primary);
-  color: var(--card-bg);
+  padding: 1.5rem 1rem;
+  background-color: var(--panel);
+  border-top: 1px solid var(--border);
   font-size: 0.9rem;
-  text-align: center;
-}
-
-footer p {
-  margin: 0.3rem 0;
-}
-
-footer h4 {
-  margin: 0 0 0.5rem;
+  line-height: 1.5;
 }
 
 .social {
   display: flex;
   justify-content: center;
-  gap: 1rem;
-  margin: 0.8rem 0;
+  gap: 1.25rem;
 }
 
 .social img {
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
+}
+
+/* ============ DISCOVER PAGE ============ */
+.visitor-message {
+  padding: 0.75rem 1rem;
+  border-left: 5px solid var(--accent);
+  background: var(--panel);
+  font-weight: 600;
+}
+
+/* Small screens, 320px to 640px: one card per row */
+.discover-gallery {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  grid-template-areas:
+    "card1"
+    "card2"
+    "card3"
+    "card4"
+    "card5"
+    "card6"
+    "card7"
+    "card8";
+}
+
+.discover-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.discover-card h2 {
+  padding: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.discover-card figure {
+  margin: 0 0 0.75rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.discover-card img {
+  width: 100%;
+  height: auto;
+}
+
+.discover-card address {
+  color: var(--muted);
+}
+
+.discover-card p {
+  margin: 0 0 1rem;
+}
+
+.learn-more {
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.learn-more:hover,
+.submit-btn:hover {
+  background: var(--primary-light);
 }

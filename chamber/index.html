@@ -16,27 +16,29 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles/normalize.css">
   <link rel="stylesheet" href="styles/small.css">
   <link rel="stylesheet" href="styles/larger.css">
 
   <script src="scripts/navigation.js" defer></script>
+  <script src="scripts/theme.js" defer></script>
   <script src="scripts/dates.js" defer></script>
   <script src="scripts/weather.js" defer></script>
   <script src="scripts/spotlights.js" defer></script>
 </head>
 <body>
   <header>
-    <div class="logo">
-      <img src="images/flag.png" alt="Guayaquil Chamber of Commerce logo">
+    <div class="brand">
+      <img src="images/flag.png" alt="Guayaquil Chamber of Commerce logo" width="40" height="40">
       <span>Guayaquil Chamber of Commerce</span>
     </div>
-    <button id="menu-btn" aria-label="Open navigation menu"></button>
+    <button id="theme-btn" aria-label="Switch to dark mode">&#9681;</button>
+    <button id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-list"></button>
     <nav>
-      <ul>
-        <li><a href="index.html" class="active">Home</a></li>
+      <ul id="nav-list">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
         <li><a href="directory.html">Directory</a></li>
         <li><a href="join.html">Join</a></li>
         <li><a href="discover.html">Discover</a></li>
@@ -48,7 +50,7 @@
     <h1>Welcome to the Guayaquil Chamber of Commerce</h1>
 
     <section class="hero">
-      <img src="images/hero.webp" alt="Panoramic view of the Guayaquil waterfront at sunset">
+      <img src="images/hero3.jpg" alt="Panoramic view of the Guayaquil waterfront at sunset">
       <a href="join.html" class="cta-btn">Join Today</a>
     </section>
 
@@ -90,19 +92,22 @@
   <footer>
     <div class="footer-info">
       <h4>Guayaquil Chamber of Commerce</h4>
-      <p>Av. Francisco de Orellana 236, Guayaquil, Ecuador</p>
-      <p>info@ccg.org.ec | (04) 259-6100</p>
+      <p>Av. Francisco de Orellana 236</p>
+      <p>Guayaquil, Ecuador 090510</p>
+      <p>info@ccg.org.ec</p>
+      <p>(04) 259-6100</p>
     </div>
     <div class="social">
-      <a href="https://www.youtube.com"><img src="images/youtube_logo.svg" alt="YouTube"></a>
-      <a href="https://x.com"><img src="images/twitter_logo.svg" alt="X, formerly Twitter"></a>
-      <a href="https://www.linkedin.com"><img src="images/linkedin_logo.svg" alt="LinkedIn"></a>
+      <a href="https://www.youtube.com" aria-label="YouTube channel"><img src="images/youtube_logo.svg" alt="YouTube" width="40" height="40"></a>
+      <a href="https://x.com" aria-label="X profile"><img src="images/twitter_logo.svg" alt="X, formerly Twitter" width="40" height="40"></a>
+      <a href="https://www.linkedin.com" aria-label="LinkedIn profile"><img src="images/linkedin_logo.svg" alt="LinkedIn" width="40" height="40"></a>
     </div>
-    <p>
-      Gabriel Munoz Beltran | WDD 231<br>
-      &copy; <span id="currentyear"></span> Guayaquil Chamber of Commerce<br>
-      Last Modified: <span id="lastModified"></span>
-    </p>
+    <div class="footer-dev">
+      <p>WDD231 Class Project</p>
+      <p>Gabriel Munoz Beltran</p>
+      <p>&copy; <span id="currentyear"></span> Guayaquil Chamber of Commerce</p>
+      <p>Last Modification: <span id="lastModified"></span></p>
+    </div>
   </footer>
 </body>
 </html>
