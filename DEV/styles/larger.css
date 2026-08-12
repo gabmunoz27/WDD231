@@ -1,0 +1,74 @@
+/* =========================================
+   larger.css — medium and large screens
+   ========================================= */
+
+@media (min-width: 48rem) {
+  #menu-btn {
+    display: none;
+  }
+
+  #nav-list {
+    display: flex;
+    flex-direction: row;
+    gap: 0.35rem;
+    padding-bottom: 0;
+  }
+
+  #nav-list a {
+    padding: 0.35rem 0.9rem;
+    border-bottom: none;
+    border-left: none;
+    border-top: 3px solid transparent;
+  }
+
+  #nav-list a:hover,
+  #nav-list a.active {
+    border-left-color: transparent;
+    border-top-color: var(--teal);
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  /* Hero splits into text on the left and artwork on the right */
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .hero img {
+    margin-top: 0;
+  }
+
+  .area-grid,
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filter-bar {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+  }
+
+  .summary {
+    grid-template-columns: max-content 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 64rem) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

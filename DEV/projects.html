@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse every Devfolio project across software development, game development and automation, filtered by practice area and year.">
+  <meta name="author" content="Gabriel Munoz Beltran">
+  <title>Projects | Devfolio</title>
+
+  <link rel="icon" href="images/favicon.ico">
+
+  <meta property="og:title" content="Projects | Devfolio">
+  <meta property="og:description" content="Browse every Devfolio project across software development, game development and automation, filtered by practice area and year.">
+  <meta property="og:image" content="https://gabmunoz27.github.io/wdd231/final/images/social-share.png">
+  <meta property="og:url" content="https://gabmunoz27.github.io/wdd231/final/projects.html">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/normalize.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/larger.css">
+
+  <script type="module" src="scripts/projects.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="header-row">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="" width="36" height="36">
+          Devfolio
+        </a>
+        <button id="menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-list"></button>
+      </div>
+      <nav aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h1>Projects</h1>
+          <p>Everything I have built across software, games and automation. Filter by area, and open any card for the full story.</p>
+        </div>
+
+        <div class="filter-bar">
+          <label for="area-filter">Practice area
+            <select id="area-filter">
+              <option value="all">All areas</option>
+              <option value="software">Software</option>
+              <option value="games">Games</option>
+              <option value="automation">Automation</option>
+            </select>
+          </label>
+          <label for="sort-order">Sort by
+            <select id="sort-order">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </label>
+          <p id="result-count"></p>
+        </div>
+
+        <div class="card-grid" id="project-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="project-modal" aria-labelledby="modal-title">
+    <button id="modal-close" type="button" aria-label="Close project details">&#10005;</button>
+    <div id="modal-content"></div>
+  </dialog>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Devfolio</h2>
+        <p class="footer-note">Software, games and automation, built and maintained by one developer in Guayaquil, Ecuador.</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="attributions.html">Attributions</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-note"><a href="https://youtu.be/REPLACE-WITH-YOUR-VIDEO-ID">Project walkthrough video</a></p>
+        <p class="footer-note"><a href="https://github.com/gabmunoz27">GitHub</a></p>
+        <p class="footer-note">Gabriel Munoz Beltran | WDD 231</p>
+        <p class="footer-note">&copy; <span id="currentyear"></span> Devfolio</p>
+        <p class="footer-note">Last modification: <span id="lastModified"></span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Gabriel Munoz about a software, game or automation project, or about a job opportunity, using the Devfolio contact form.">
+  <meta name="author" content="Gabriel Munoz Beltran">
+  <title>Contact | Devfolio</title>
+
+  <link rel="icon" href="images/favicon.ico">
+
+  <meta property="og:title" content="Contact | Devfolio">
+  <meta property="og:description" content="Contact Gabriel Munoz about a software, game or automation project, or about a job opportunity, using the Devfolio contact form.">
+  <meta property="og:image" content="https://gabmunoz27.github.io/wdd231/final/images/social-share.png">
+  <meta property="og:url" content="https://gabmunoz27.github.io/wdd231/final/contact.html">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/normalize.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/larger.css">
+
+  <script type="module" src="scripts/contact.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="header-row">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="" width="36" height="36">
+          Devfolio
+        </a>
+        <button id="menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-list"></button>
+      </div>
+      <nav aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h1>Contact</h1>
+          <p>Tell me what you are trying to build, or what is taking too long by hand. I read every message and reply within two working days.</p>
+        </div>
+
+        <div class="form-card">
+          <form id="contact-form" method="get" action="thanks.html">
+            <fieldset>
+              <legend>Start a conversation</legend>
+              <p id="saved-notice"></p>
+
+              <label for="name">Your name *
+                <input type="text" id="name" name="name" autocomplete="name" title="Enter your name" required>
+              </label>
+
+              <label for="email">Email address *
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" title="Enter your email address" required>
+              </label>
+
+              <label for="topic">What is this about? *
+                <select id="topic" name="topic" title="Choose the closest topic" required>
+                  <option value="Software project">Software project</option>
+                  <option value="Game project">Game project</option>
+                  <option value="Automation work">Automation work</option>
+                  <option value="Job opportunity">Job opportunity</option>
+                </select>
+              </label>
+
+              <label for="message">Your message *
+                <textarea id="message" name="message" rows="5" title="Describe your project or opportunity" required></textarea>
+              </label>
+
+              <input type="hidden" id="timestamp" name="timestamp">
+
+              <button class="btn" type="submit">Send message</button>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>About me</h2>
+          <p>I am Gabriel Munoz, a developer based in Guayaquil, Ecuador, working toward the Web and Computer Programming certificate.</p>
+        </div>
+        <div class="area-grid">
+          <article class="area-card">
+            <h3>How I work</h3>
+            <p>I start by watching the task being done by hand. The version that ships is usually smaller than the one that was requested, and it survives longer.</p>
+          </article>
+          <article class="area-card">
+            <h3>What I use</h3>
+            <p>JavaScript and Python day to day, with Postgres or SQLite behind them. No framework goes into a project unless it earns its weight.</p>
+          </article>
+          <article class="area-card">
+            <h3>Where I am</h3>
+            <p>Guayaquil, Ecuador, on Eastern Time for most of the year. I work with teams across the Americas and Europe.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Devfolio</h2>
+        <p class="footer-note">Software, games and automation, built and maintained by one developer in Guayaquil, Ecuador.</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="attributions.html">Attributions</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-note"><a href="https://youtu.be/REPLACE-WITH-YOUR-VIDEO-ID">Project walkthrough video</a></p>
+        <p class="footer-note"><a href="https://github.com/gabmunoz27">GitHub</a></p>
+        <p class="footer-note">Gabriel Munoz Beltran | WDD 231</p>
+        <p class="footer-note">&copy; <span id="currentyear"></span> Devfolio</p>
+        <p class="footer-note">Last modification: <span id="lastModified"></span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Devfolio logo">
+  <rect width="64" height="64" rx="14" fill="#38e1c6"/>
+  <path d="M18 16h14c9 0 15 6.5 15 16s-6 16-15 16H18zm10 8v16h4c4.5 0 7-3 7-8s-2.5-8-7-8z" fill="#1b2a41"/>
+</svg>
