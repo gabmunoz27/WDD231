@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles/normalize.css">
-  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/small.css">
   <link rel="stylesheet" href="styles/larger.css">
 
   <script type="module" src="scripts/home.js"></script>
@@ -30,7 +30,7 @@
     <div class="wrap">
       <div class="header-row">
         <a class="brand" href="index.html">
-          <img src="images/logo.svg" alt="" width="36" height="36">
+          <img src="images/logo.svg" alt="Devfolio logo" width="36" height="36">
           Devfolio
         </a>
         <button id="menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-list"></button>
@@ -48,12 +48,15 @@
   <main>
     <div class="hero">
       <div class="wrap">
-        <div>
+        <div class="hero-text">
+          <p class="terminal" aria-hidden="true"><span class="prompt">building</span> <span id="typed-word">software</span><span class="caret"></span></p>
           <h1>Building digital products, games and automated solutions</h1>
-          <p>I design and develop user centered applications, interactive projects and automation that removes manual work. Every project here was built and shipped by me.</p>
+          <p class="hero-lead">I design and develop user centered applications, interactive projects and automation that removes manual work. Every project here was built and shipped by me.</p>
           <p><a class="btn" href="projects.html">Explore my work</a></p>
         </div>
-        <img src="images/hero.webp" alt="Abstract artwork of layered panels representing software, games and automation work" width="1200" height="800">
+        <div class="hero-visual">
+          <div class="tile-panel" id="tile-panel" aria-hidden="true"></div>
+        </div>
       </div>
     </div>
 

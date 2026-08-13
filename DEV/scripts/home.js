@@ -1,6 +1,7 @@
 // home.js — entry point for index.html
 
 import { initNavigation, initFooterDates } from "./modules/site.mjs";
+import { initHeroAnimation } from "./modules/heroAnimation.mjs";
 import { fetchProjects } from "./modules/fetchProjects.mjs";
 import { renderCards } from "./modules/cards.mjs";
 import { initModal, openProjectModal } from "./modules/modal.mjs";
@@ -9,6 +10,7 @@ import { getViewedProjects, markProjectViewed } from "./modules/storage.mjs";
 initNavigation();
 initFooterDates();
 initModal();
+initHeroAnimation();
 
 const featuredGrid = document.querySelector("#featured-grid");
 const countLabel = document.querySelector("#project-count");

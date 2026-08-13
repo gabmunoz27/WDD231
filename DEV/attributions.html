@@ -3,33 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sources and attributions for the content, artwork and tools used to build the Devfolio site.">
+  <meta name="description" content="Sources, typefaces and code attributions for the Devfolio portfolio site, listing every third party resource used to build the project.">
   <meta name="author" content="Gabriel Munoz Beltran">
   <title>Attributions | Devfolio</title>
+
   <link rel="icon" href="images/favicon.ico">
+
+  <meta property="og:title" content="Attributions | Devfolio Portfolio Site">
+  <meta property="og:description" content="Sources, typefaces and code attributions for the Devfolio portfolio site, listing every third party resource used to build the project.">
+  <meta property="og:image" content="https://gabmunoz27.github.io/wdd231/final/images/social-share.png">
+  <meta property="og:url" content="https://gabmunoz27.github.io/wdd231/final/attributions.html">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/normalize.css">
+  <link rel="stylesheet" href="styles/small.css">
+  <link rel="stylesheet" href="styles/larger.css">
+
+  <script type="module" src="scripts/attributions.js"></script>
 </head>
 <body>
-  <h1>Attributions</h1>
+  <header>
+    <div class="wrap">
+      <div class="header-row">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="Devfolio logo" width="36" height="36">
+          Devfolio
+        </a>
+        <button id="menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-list"></button>
+      </div>
+      <nav aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  <h2>Written content</h2>
-  <p>All project descriptions, summaries and page copy were written by Gabriel Munoz Beltran for this site.</p>
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h1>Attributions</h1>
+          <p>Everything used to build this site, and where it came from.</p>
+        </div>
 
-  <h2>Artwork and images</h2>
-  <p>The hero artwork, the logo, the favicon and the sixteen project cover images are original graphics generated for this project. No third party photography is used.</p>
+        <div class="area-grid">
+          <article class="area-card">
+            <h2>Written content</h2>
+            <p>All project descriptions, summaries and page copy were written by Gabriel Munoz Beltran for this site.</p>
+          </article>
 
-  <h2>Typefaces</h2>
-  <ul>
-    <li>Space Grotesk by Florian Karsten, served through Google Fonts under the SIL Open Font License.</li>
-    <li>Inter by Rasmus Andersson, served through Google Fonts under the SIL Open Font License.</li>
-  </ul>
+          <article class="area-card">
+            <h2>Artwork and images</h2>
+            <p>The hero artwork, the logo, the favicon and the sixteen project cover images are original graphics made for this project. No third party photography is used.</p>
+          </article>
 
-  <h2>Code</h2>
-  <p>All HTML, CSS and JavaScript on this site was written by hand for this project. No CSS framework, template or site builder was used.</p>
-  <p>normalize.css by Nicolas Gallagher and Jonathan Neal, used under the MIT License: <a href="https://github.com/necolas/normalize.css">github.com/necolas/normalize.css</a></p>
+          <article class="area-card">
+            <h2>Code</h2>
+            <p>All HTML, CSS and JavaScript was written by hand. No CSS framework, template or site builder was used.</p>
+          </article>
+        </div>
 
-  <h2>Course</h2>
-  <p>Built for WDD 231, Web Frontend Development I, at Brigham Young University Idaho.</p>
+        <div class="form-card">
+          <h2>Typefaces</h2>
+          <ul>
+            <li>Space Grotesk by Florian Karsten, served through Google Fonts under the SIL Open Font License.</li>
+            <li>Inter by Rasmus Andersson, served through Google Fonts under the SIL Open Font License.</li>
+          </ul>
 
-  <p><a href="index.html">Back to the home page</a></p>
+          <h2>Third party code</h2>
+          <ul>
+            <li>normalize.css by Nicolas Gallagher and Jonathan Neal, used under the MIT License: <a href="https://github.com/necolas/normalize.css">github.com/necolas/normalize.css</a></li>
+          </ul>
+
+          <h2>Course</h2>
+          <p>Built for WDD 231, Web Frontend Development I, at Brigham Young University Idaho.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Devfolio</h2>
+        <p class="footer-note">Software, games and automation, built and maintained by one developer in Guayaquil, Ecuador.</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="attributions.html">Attributions</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-note"><a href="https://youtu.be/REPLACE-WITH-YOUR-VIDEO-ID">Project walkthrough video</a></p>
+        <p class="footer-note"><a href="https://github.com/gabmunoz27">GitHub</a></p>
+        <p class="footer-note">Gabriel Munoz Beltran | WDD 231</p>
+        <p class="footer-note">&copy; <span id="currentyear"></span> Devfolio</p>
+        <p class="footer-note">Last modification: <span id="lastModified"></span></p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
