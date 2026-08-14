@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correo masivo con seguimiento de estado — Proyecto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <a class="back-link" href="index.html">← Volver al portafolio</a>
+    <span class="project-nav">Proyecto 1 de 2 · <a href="proyecto-generador-cartas.html">Ver generador de cartas →</a></span>
+  </div>
+</header>
+
+<main>
+  <section class="hero container">
+    <p class="eyebrow">Automatización · Power Automate</p>
+    <h1 class="title">Correo masivo con seguimiento de estado automático</h1>
+    <p class="subtitle">
+      Un flujo para la Unidad de Control de Fraude de Banco Guayaquil que envía notificaciones
+      HTML personalizadas a partir de una tabla de casos, escucha las respuestas de los destinatarios
+      y actualiza el estado de cada caso sin intervención manual — reemplazando un proceso que antes
+      se hacía correo por correo.
+    </p>
+    <div class="chip-row">
+      <span class="chip"><span class="dot"></span>En producción</span>
+      <span class="chip"><span class="dot"></span>Envío + recepción + actualización</span>
+      <span class="chip amber"><span class="dot"></span>Compatible con Outlook</span>
+    </div>
+
+    <div class="run-log">
+      <div class="run-log-head">Historial de ejecuciones (ilustrativo)</div>
+      <div class="run-row">
+        <span class="status-ok">✓ Correcto</span>
+        <span class="run-name">Disparo: nuevo caso con estado "Pendiente"</span>
+        <span class="run-time">1,2 s</span>
+      </div>
+      <div class="run-row">
+        <span class="status-ok">✓ Correcto</span>
+        <span class="run-name">Disparo: respuesta recibida del destinatario</span>
+        <span class="run-time">0,8 s</span>
+      </div>
+      <div class="run-row">
+        <span class="status-ok">✓ Correcto</span>
+        <span class="run-name">Actualización de estado en tabla origen</span>
+        <span class="run-time">0,6 s</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-heading">
+      <p class="eyebrow">Cómo está armado</p>
+      <h2>El flujo en tres etapas</h2>
+      <p>Un mismo flujo cubre todo el ciclo de vida del caso, desde que aparece como pendiente hasta que se cierra.</p>
+    </div>
+
+    <div class="flow-diagram">
+      <div class="flow-node trigger">
+        <span class="node-kind">Disparador</span>
+        <h3>Nueva fila "Pendiente"</h3>
+        <p>Consulta programada a la tabla de Excel/SharePoint con filtro OData.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node condition">
+        <span class="node-kind">Condición</span>
+        <h3>¿Datos completos?</h3>
+        <p>Valida correo, campos obligatorios y evita duplicados.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node action">
+        <span class="node-kind">Acción</span>
+        <h3>Enviar correo HTML</h3>
+        <p>Plantilla dinámica, con marca e imagen, compatible con Outlook.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node trigger">
+        <span class="node-kind">Disparador</span>
+        <h3>Respuesta recibida</h3>
+        <p>Escucha la contestación del destinatario.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node action">
+        <span class="node-kind">Acción</span>
+        <h3>Actualizar estado</h3>
+        <p>Escribe el nuevo estado y la fecha de respuesta en la tabla origen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-heading">
+      <p class="eyebrow">Detalle técnico</p>
+      <h2>Qué hace cada etapa</h2>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">Envío</div>
+      <div class="stage-body">
+        <h3>Correo HTML generado dinámicamente</h3>
+        <p>
+          El flujo lee la tabla de casos filtrando por estado con OData, normaliza los nombres de columna
+          con caracteres especiales (por ejemplo, una columna con "Ñ" o espacios se codifica distinto en la API
+          de Excel) y arma un correo HTML por destinatario con bloques condicionales según el tipo de caso.
+          El HTML incluye una versión VML para que las tablas y bordes se vean igual en Outlook de escritorio.
+        </p>
+        <div class="code-block">coalesce(triggerBody()?['ESTADO_x0020_DD'], 'Pendiente')
+trim(toUpper(items('Apply_to_each')?['Correo']))</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">Recepción</div>
+      <div class="stage-body">
+        <h3>Escucha de respuestas</h3>
+        <p>
+          Un segundo disparador detecta cuando el destinatario contesta y extrae los datos relevantes de
+          la respuesta. Guardas de tipo <code>empty()</code> y <code>contains()</code> evitan que el flujo
+          falle cuando algún campo llega vacío o el remitente no coincide con el esperado.
+        </p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">Actualización</div>
+      <div class="stage-body">
+        <h3>Estado y fecha en la tabla origen</h3>
+        <p>
+          Con la fila identificada, el flujo actualiza el estado del caso y calcula el tiempo de respuesta
+          usando diferencias de <code>ticks()</code> sobre las fechas de envío y respuesta, dejando el
+          historial listo para los tableros de Power BI del equipo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-heading">
+      <p class="eyebrow">Retos técnicos</p>
+      <h2>Problemas reales, resueltos en producción</h2>
+    </div>
+    <div class="challenge-grid">
+      <div class="challenge-card">
+        <span class="tag">Reto</span>
+        <h4>Error "NonBlankCellOffSheet"</h4>
+        <p>La API de Excel Online fallaba al escribir por formato residual fuera del rango de la tabla.</p>
+        <div class="fix">
+          <span class="tag">Solución</span>
+          <p>Se limpió el formato sobrante debajo de la tabla y se documentó el procedimiento para que no
+            se repitiera al editar el archivo manualmente.</p>
+        </div>
+      </div>
+      <div class="challenge-card">
+        <span class="tag">Reto</span>
+        <h4>Conflictos de concurrencia</h4>
+        <p>Varios flujos escribiendo al mismo archivo de Excel casi al mismo tiempo generaban choques de escritura.</p>
+        <div class="fix">
+          <span class="tag">Solución</span>
+          <p>Se migró la fuente de datos a una lista de SharePoint, que maneja mejor las escrituras
+            concurrentes que un archivo de Excel compartido.</p>
+        </div>
+      </div>
+      <div class="challenge-card">
+        <span class="tag">Reto</span>
+        <h4>Nombres de columna codificados</h4>
+        <p>Columnas con espacios o "Ñ" se transforman internamente (por ejemplo, "AÑO" → "A_x00d1_O").</p>
+        <div class="fix">
+          <span class="tag">Solución</span>
+          <p>Se mapearon las columnas críticas explícitamente y se documentó el patrón de codificación
+            para reusarlo en los siguientes flujos del equipo.</p>
+        </div>
+      </div>
+      <div class="challenge-card">
+        <span class="tag">Reto</span>
+        <h4>Tipos de dato inconsistentes</h4>
+        <p>Comparaciones entre columnas de texto y numéricas causaban condiciones que nunca se cumplían.</p>
+        <div class="fix">
+          <span class="tag">Solución</span>
+          <p>Se normalizaron los valores con conversiones explícitas antes de cada comparación,
+            evitando falsos negativos silenciosos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-heading">
+      <p class="eyebrow">Stack</p>
+      <h2>Herramientas usadas</h2>
+    </div>
+    <div class="stack-tags">
+      <span>Power Automate</span>
+      <span>Excel Online (Business)</span>
+      <span>SharePoint Lists</span>
+      <span>HTML / CSS para correo</span>
+      <span>OData</span>
+      <span>Outlook (VML)</span>
+    </div>
+  </section>
+</main>
+
+<footer class="page-footer container">
+  <a href="index.html">← Volver al portafolio</a>
+  <a href="proyecto-generador-cartas.html">Siguiente proyecto: generador de cartas →</a>
+</footer>
+
+</body>
+</html>

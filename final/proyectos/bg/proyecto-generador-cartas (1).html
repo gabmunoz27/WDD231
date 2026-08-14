@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de cartas con tabla dinámica — Proyecto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <a class="back-link" href="index.html">← Volver al portafolio</a>
+    <span class="project-nav"><a href="proyecto-automatizacion-correos.html">← Ver correo masivo</a> · Proyecto 2 de 2</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero container">
+    <p class="eyebrow">Automatización · Formulario HTML + Power Automate</p>
+    <h1 class="title">Generador de cartas con tabla dinámica</h1>
+    <p class="subtitle">
+      Un formulario que arma, en tiempo real, una carta formal con una tabla cuyo número de filas y
+      columnas se ajusta al caso: se agregan beneficiarios como filas y campos adicionales como
+      columnas, sin tocar la plantilla base. Prueba el panel de abajo — es el mismo comportamiento
+      que tiene el formulario real.
+    </p>
+    <div class="chip-row">
+      <span class="chip"><span class="dot"></span>Filas y columnas dinámicas</span>
+      <span class="chip amber"><span class="dot"></span>Carta lista para enviar</span>
+    </div>
+  </section>
+
+  <section class="section container" style="border-top:none; padding-top:0;">
+    <div class="section-heading">
+      <p class="eyebrow">Demo interactiva</p>
+      <h2>Arma la carta</h2>
+      <p>Los datos son de ejemplo — no corresponden a casos ni personas reales.</p>
+    </div>
+
+    <div class="demo-grid">
+      <div>
+        <div class="demo-panel">
+          <h3>Datos de la carta</h3>
+          <div class="field">
+            <label for="metaCaso">Caso</label>
+            <input id="metaCaso" type="text" value="CASO-00214">
+          </div>
+          <div class="field">
+            <label for="metaBanco">Banco destino</label>
+            <input id="metaBanco" type="text" value="Banco Ejemplo S.A.">
+          </div>
+          <div class="field">
+            <label for="metaFecha">Fecha</label>
+            <input id="metaFecha" type="text" value="13 de agosto de 2026">
+          </div>
+        </div>
+
+        <div class="demo-panel" style="margin-top:16px;">
+          <h3>Columnas de la tabla</h3>
+          <div class="col-chip-row" id="colChipRow"></div>
+          <button class="ghost-btn" id="btnToggleAddCol" type="button">+ Agregar columna</button>
+          <div class="add-col-form" id="addColForm">
+            <input id="newColName" type="text" placeholder="Ej. Banco emisor">
+            <button id="btnConfirmAddCol" type="button">Agregar</button>
+          </div>
+
+          <h3 style="margin-top:22px;">Filas (beneficiarios)</h3>
+          <div id="rowsBuilder"></div>
+          <button class="ghost-btn" id="btnAddRow" type="button">+ Agregar fila</button>
+          <p class="demo-note">Cambia cualquier valor y la carta de la derecha se actualiza sola.</p>
+        </div>
+      </div>
+
+      <div class="demo-panel" style="position:sticky; top:20px;">
+        <h3>Vista previa de la carta</h3>
+        <div class="letter-sheet" id="letterPreview"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-heading">
+      <p class="eyebrow">Cómo funciona en producción</p>
+      <h2>Del formulario a la carta final</h2>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">Captura</div>
+      <div class="stage-body">
+        <h3>Formulario con filas y columnas configurables</h3>
+        <p>
+          El analista completa los datos del caso y añade tantos beneficiarios y campos como necesite.
+          El formulario no tiene un número fijo de columnas: cada campo agregado viaja como parte de
+          la respuesta hacia Power Automate.
+        </p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">Construcción</div>
+      <div class="stage-body">
+        <h3>Tabla armada fila por fila</h3>
+        <p>
+          El flujo recorre las respuestas con <code>Apply to each</code> y arma cada fila de la tabla HTML
+          con <code>concat()</code> anidado. Una condición oculta las filas vacías para que la carta nunca
+          salga con espacios en blanco.
+        </p>
+        <div class="code-block">if(
+  or(empty(item()?['Cuenta']), equals(item()?['Cuenta'], null)),
+  '',
+  concat('&lt;tr&gt;&lt;td&gt;', item()?['Beneficiario'], '&lt;/td&gt;&lt;td&gt;', item()?['Cuenta'], '&lt;/td&gt;&lt;/tr&gt;')
+)</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">Entrega</div>
+      <div class="stage-body">
+        <h3>Carta lista para enviar</h3>
+        <p>
+          El HTML final se inserta en la plantilla de la carta, con el mismo bloque VML de compatibilidad
+          que se usa en el proyecto de correo masivo, y queda lista para adjuntarse o enviarse directamente
+          al banco destino.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-heading">
+      <p class="eyebrow">Retos técnicos</p>
+      <h2>Problemas reales, resueltos en producción</h2>
+    </div>
+    <div class="challenge-grid">
+      <div class="challenge-card">
+        <span class="tag">Reto</span>
+        <h4>Número de filas variable</h4>
+        <p>Cada caso puede tener uno o varios beneficiarios, y la plantilla no podía depender de un
+          número fijo de columnas del formulario.</p>
+        <div class="fix">
+          <span class="tag">Solución</span>
+          <p>Se usó una tabla de respuestas repetible en el formulario y un <code>Apply to each</code>
+            que arma la fila HTML únicamente cuando hay datos.</p>
+        </div>
+      </div>
+      <div class="challenge-card">
+        <span class="tag">Reto</span>
+        <h4>Filas vacías en la carta final</h4>
+        <p>Sin validación, los beneficiarios no usados generaban filas vacías en la tabla.</p>
+        <div class="fix">
+          <span class="tag">Solución</span>
+          <p>Guardas <code>if(or(empty(...), equals(...,null)))</code> antes de construir cada fila.</p>
+        </div>
+      </div>
+      <div class="challenge-card">
+        <span class="tag">Reto</span>
+        <h4>Bordes de tabla rotos en Outlook</h4>
+        <p>Los estilos CSS modernos de bordes no se renderizaban igual en Outlook de escritorio.</p>
+        <div class="fix">
+          <span class="tag">Solución</span>
+          <p>Se agregó un bloque VML paralelo específico para Outlook, manteniendo el HTML moderno
+            para el resto de clientes de correo.</p>
+        </div>
+      </div>
+      <div class="challenge-card">
+        <span class="tag">Reto</span>
+        <h4>Formato inconsistente entre casos</h4>
+        <p>Cartas con distinto número de columnas corrían el riesgo de verse desalineadas.</p>
+        <div class="fix">
+          <span class="tag">Solución</span>
+          <p>Se fijaron anchos proporcionales por columna en la plantilla, calculados sobre el total
+            de columnas activas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-heading">
+      <p class="eyebrow">Stack</p>
+      <h2>Herramientas usadas</h2>
+    </div>
+    <div class="stack-tags">
+      <span>Microsoft Forms</span>
+      <span>Power Automate</span>
+      <span>HTML / CSS para correo</span>
+      <span>Outlook (VML)</span>
+      <span>JavaScript (para esta demo)</span>
+    </div>
+  </section>
+</main>
+
+<footer class="page-footer container">
+  <a href="proyecto-automatizacion-correos.html">← Proyecto anterior: correo masivo</a>
+  <a href="index.html">Volver al portafolio →</a>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    meta: { caso: 'CASO-00214', banco: 'Banco Ejemplo S.A.', fecha: '13 de agosto de 2026' },
+    columns: ['Beneficiario', 'Número de cuenta', 'Monto reportado'],
+    rows: [
+      { 'Beneficiario': 'Persona A', 'Número de cuenta': '••••1234', 'Monto reportado': '$1,250.00' },
+      { 'Beneficiario': 'Persona B', 'Número de cuenta': '••••5678', 'Monto reportado': '$430.00' }
+    ]
+  };
+
+  var colChipRow = document.getElementById('colChipRow');
+  var rowsBuilder = document.getElementById('rowsBuilder');
+  var letterPreview = document.getElementById('letterPreview');
+  var addColForm = document.getElementById('addColForm');
+  var newColName = document.getElementById('newColName');
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderColumnChips() {
+    colChipRow.innerHTML = '';
+    state.columns.forEach(function (col, idx) {
+      var chip = document.createElement('span');
+      chip.className = 'col-chip';
+      chip.innerHTML = escapeHtml(col) + ' ';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.title = 'Quitar columna';
+      btn.textContent = '×';
+      btn.addEventListener('click', function () { removeColumn(idx); });
+      // No permitir quitar si solo queda una columna
+      if (state.columns.length <= 1) btn.disabled = true;
+      chip.appendChild(btn);
+      colChipRow.appendChild(chip);
+    });
+  }
+
+  function renderRowsBuilder() {
+    rowsBuilder.innerHTML = '';
+    state.rows.forEach(function (row, rIdx) {
+      var card = document.createElement('div');
+      card.className = 'row-card';
+
+      var label = document.createElement('div');
+      label.className = 'row-label';
+      label.textContent = 'Fila ' + (rIdx + 1);
+      card.appendChild(label);
+
+      var removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'icon-btn';
+      removeBtn.title = 'Quitar fila';
+      removeBtn.textContent = '×';
+      removeBtn.disabled = state.rows.length <= 1;
+      removeBtn.addEventListener('click', function () { removeRow(rIdx); });
+      card.appendChild(removeBtn);
+
+      state.columns.forEach(function (col) {
+        var field = document.createElement('div');
+        field.className = 'field';
+        var lab = document.createElement('label');
+        lab.textContent = col;
+        var input = document.createElement('input');
+        input.type = 'text';
+        input.value = row[col] || '';
+        input.addEventListener('input', function (e) {
+          row[col] = e.target.value;
+          renderPreview();
+        });
+        field.appendChild(lab);
+        field.appendChild(input);
+        card.appendChild(field);
+      });
+
+      rowsBuilder.appendChild(card);
+    });
+  }
+
+  function renderPreview() {
+    var caso = document.getElementById('metaCaso').value;
+    var banco = document.getElementById('metaBanco').value;
+    var fecha = document.getElementById('metaFecha').value;
+
+    var thead = '<tr>' + state.columns.map(function (c) {
+      return '<th>' + escapeHtml(c) + '</th>';
+    }).join('') + '</tr>';
+
+    var tbody = state.rows.map(function (row) {
+      return '<tr>' + state.columns.map(function (c) {
+        return '<td>' + escapeHtml(row[c]) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+
+    letterPreview.innerHTML =
+      '<div class="letter-meta">' +
+        'Caso: ' + escapeHtml(caso) + '<br>' +
+        'Fecha: ' + escapeHtml(fecha) +
+      '</div>' +
+      '<p>Estimados señores <strong>' + escapeHtml(banco) + '</strong>,</p>' +
+      '<p>Por medio de la presente, solicitamos su colaboración para el bloqueo preventivo y ' +
+      'reporte de las siguientes cuentas relacionadas al caso <strong>' + escapeHtml(caso) +
+      '</strong>, de acuerdo con el protocolo de gestión de fraude vigente.</p>' +
+      '<table><thead>' + thead + '</thead><tbody>' + tbody + '</tbody></table>' +
+      '<p>Quedamos atentos a su respuesta a la brevedad posible.</p>' +
+      '<div class="sign">Atentamente,<br>Unidad de Control de Fraude</div>';
+  }
+
+  function renderAll() {
+    renderColumnChips();
+    renderRowsBuilder();
+    renderPreview();
+  }
+
+  function addRow() {
+    var newRow = {};
+    state.columns.forEach(function (c) { newRow[c] = ''; });
+    state.rows.push(newRow);
+    renderAll();
+  }
+
+  function removeRow(idx) {
+    if (state.rows.length <= 1) return;
+    state.rows.splice(idx, 1);
+    renderAll();
+  }
+
+  function addColumn(name) {
+    name = name.trim();
+    if (!name || state.columns.indexOf(name) !== -1) return;
+    state.columns.push(name);
+    state.rows.forEach(function (row) { row[name] = ''; });
+    renderAll();
+  }
+
+  function removeColumn(idx) {
+    if (state.columns.length <= 1) return;
+    var name = state.columns[idx];
+    state.columns.splice(idx, 1);
+    state.rows.forEach(function (row) { delete row[name]; });
+    renderAll();
+  }
+
+  document.getElementById('btnAddRow').addEventListener('click', addRow);
+
+  document.getElementById('btnToggleAddCol').addEventListener('click', function () {
+    addColForm.classList.toggle('open');
+    if (addColForm.classList.contains('open')) newColName.focus();
+  });
+
+  document.getElementById('btnConfirmAddCol').addEventListener('click', function () {
+    addColumn(newColName.value);
+    newColName.value = '';
+    addColForm.classList.remove('open');
+  });
+
+  newColName.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      document.getElementById('btnConfirmAddCol').click();
+    }
+  });
+
+  ['metaCaso', 'metaBanco', 'metaFecha'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', renderPreview);
+  });
+
+  renderAll();
+})();
+</script>
+
+</body>
+</html>
